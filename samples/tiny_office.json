@@ -1,0 +1,217 @@
+{
+  "$schema": "https://makebuildingpro.com/schema/v5.0.1",
+  "version": "5.0.1",
+  "metadata": {
+    "createdAt": "2026-05-09T18:21:49Z",
+    "modifiedAt": "2026-05-09T18:21:49Z",
+    "application": "MakeBuildingPro",
+    "applicationVersion": "5.0.1"
+  },
+  "Building_Metadata": {
+    "Project_Name": "Tiny Office Sample",
+    "Building_Name": "Single-bay office",
+    "Project_Code": "MBP-SAMPLE-001",
+    "Client_Name": "MBP Schema Documentation",
+    "Architect_Name": "MBP Schema Authors",
+    "Created_Date": "2026-05-09T18:21:49Z",
+    "Modified_Date": "2026-05-09T18:21:49Z",
+    "Structure_Type": "S",
+    "Stories_Above": 1,
+    "Stories_Below": 0,
+    "Building_Use": "Office",
+    "Design_Standard": "INT_2024",
+    "Notes": "Minimal example: 4 columns, 4 main beams, 1 slab. Use this as a starting point for your own files."
+  },
+  "Global": {
+    "UnitSystem": "metric",
+    "Origin_X": 0.0,
+    "Origin_Y": 0.0,
+    "Origin_Z": 0.0,
+    "North_Direction": "Y+",
+    "True_North_Angle": 0.0
+  },
+  "Grids": [
+    {
+      "Axis": "X",
+      "Label": "X1",
+      "Span": 0.0,
+      "Distance": 0.0
+    },
+    {
+      "Axis": "X",
+      "Label": "X2",
+      "Span": 6000.0,
+      "Distance": 6000.0
+    },
+    {
+      "Axis": "Y",
+      "Label": "Y1",
+      "Span": 0.0,
+      "Distance": 0.0
+    },
+    {
+      "Axis": "Y",
+      "Label": "Y2",
+      "Span": 6000.0,
+      "Distance": 6000.0
+    }
+  ],
+  "Levels": [
+    {
+      "Name": "1F",
+      "Label": "1FL",
+      "Height": 0.0,
+      "Distance": 0.0,
+      "Top_of_Beam_Offset": -50.0,
+      "SL_Offset": 0.0,
+      "Level_Type": "Standard",
+      "Is_GL": true
+    },
+    {
+      "Name": "RF",
+      "Label": "RFL",
+      "Height": 4000.0,
+      "Distance": 4000.0,
+      "Top_of_Beam_Offset": -50.0,
+      "SL_Offset": 0.0,
+      "Level_Type": "Roof",
+      "Is_GL": false
+    }
+  ],
+  "Catalog_Material": [
+    {
+      "Material_ID": "SN490",
+      "Category": "Steel",
+      "E_Modulus": 205000.0,
+      "Fy": 325.0,
+      "Density": 7850.0,
+      "CO2_Factor": 1.32,
+      "Unit": "kg-CO2e/kg",
+      "Standard": "JIS G 3136",
+      "Notes": "Rolled steel for building structures"
+    }
+  ],
+  "Catalog_Column": [
+    {
+      "Type_ID": "C1",
+      "Mark": "C1",
+      "Member_Type": "S",
+      "Number_Of_Sections": "1",
+      "ShapeType_S": "Box",
+      "Section_Profile_S_Start": "BOX-300x300x12",
+      "Material_S": "SN490",
+      "Notes": "Square hollow section column"
+    }
+  ],
+  "Catalog_MainBeam": [
+    {
+      "Type_ID": "G1",
+      "Mark": "G1",
+      "Member_Type": "S",
+      "Number_Of_Sections": "1",
+      "ShapeType_S": "H",
+      "Section_Profile_S_Start": "H-400x200x8x13",
+      "Material_S": "SN490",
+      "Notes": "H-shape main beam"
+    }
+  ],
+  "Catalog_Slab": [
+    {
+      "Type_ID": "S1",
+      "Mark": "S1",
+      "Member_Type": "RC",
+      "Depth": 150.0,
+      "Material_RC": "Fc24",
+      "Load_ID": "LD1",
+      "Notes": "Standard floor slab"
+    }
+  ],
+  "Load_Settings_INT": [
+    {
+      "Load_ID": "LD1",
+      "Description": "Standard office floor",
+      "DL": 1.5,
+      "SDL": 1.0,
+      "LL": 2.5,
+      "Is_Roof": false,
+      "Notes": "ASCE 7 office occupancy"
+    }
+  ],
+  "Layout_Column": [
+    {
+      "Instance_ID": "7f3122ec-2c97-4566-95aa-fe2451eee0e9",
+      "Floor": "1F",
+      "Grid_Intersection": "X1-Y1",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "9fc48473-250e-4276-a5e2-9d193cc55e33",
+      "Floor": "1F",
+      "Grid_Intersection": "X2-Y1",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "aa4c165f-5dd4-4cfe-937f-c56c3e06a309",
+      "Floor": "1F",
+      "Grid_Intersection": "X1-Y2",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "3c89c0ec-c918-44d8-8759-9b8f66cb70d7",
+      "Floor": "1F",
+      "Grid_Intersection": "X2-Y2",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    }
+  ],
+  "Layout_MainBeam": [
+    {
+      "Instance_ID": "1b07dbb5-0f4f-49dd-bdef-2f4fa46040f6",
+      "Floor": "RF",
+      "Start_Grid": "X1-Y1",
+      "End_Grid": "X2-Y1",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "61d92eae-9347-4cbd-8a0b-4cb3acf76ae7",
+      "Floor": "RF",
+      "Start_Grid": "X1-Y2",
+      "End_Grid": "X2-Y2",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "33337d45-b15c-40e3-abbe-7ad7fc2b186b",
+      "Floor": "RF",
+      "Start_Grid": "X1-Y1",
+      "End_Grid": "X1-Y2",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "013e2a52-d50b-4627-b00f-4538750e4107",
+      "Floor": "RF",
+      "Start_Grid": "X2-Y1",
+      "End_Grid": "X2-Y2",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    }
+  ],
+  "Layout_Slab": [
+    {
+      "Instance_ID": "eefc6672-119b-4408-9957-7482f551d689",
+      "Floor": "RF",
+      "Area_Code": "X1Y1-X2Y2",
+      "Type_ID": "S1",
+      "Offset_Z": 0.0
+    }
+  ]
+}

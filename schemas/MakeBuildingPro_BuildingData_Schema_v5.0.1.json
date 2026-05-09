@@ -1,0 +1,3792 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makebuildingpro.com/schema/v5.0.1/buildingdata.schema.json",
+  "title": "MakeBuildingPro BuildingData v5.0.1",
+  "description": "JSON Schema for MakeBuildingPro BuildingData (v5.0.1). Describes the canonical JSON output of BuildingDataJsonWriter (47 top-level properties). Round-trip compatible with Excel template MakeBuildingPro_Template_Metric_v5.0.1.xlsx and CSV folder format. v5.0.1 additions: Catalog_StripFoundation, Layout_StripFoundation, LayoutWallOpening.Parent_Instance_ID, LayoutBeamPointLoad/LineLoad.Parent_Member_Type and Parent_Span_Index.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "https://makebuildingpro.com/schema/v5.0.1",
+      "description": "Schema URI identifying the BuildingData format version."
+    },
+    "version": {
+      "type": "string",
+      "const": "5.0.1",
+      "description": "Schema semantic version."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Generation metadata (timestamp, application, schemaVersion).",
+      "additionalProperties": true,
+      "properties": {
+        "generatedAt": {
+          "type": "string",
+          "description": "ISO 8601 timestamp"
+        },
+        "application": {
+          "type": "string",
+          "description": "e.g. \"MakeBuildingPro\""
+        },
+        "applicationVersion": {
+          "type": "string",
+          "description": "e.g. \"5.0.1\""
+        },
+        "schemaVersion": {
+          "type": "string",
+          "description": "e.g. \"5.0.1\""
+        }
+      }
+    },
+    "Building_Metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "Project_Name": {
+          "type": "string",
+          "examples": [
+            "Cascade & Twist Office"
+          ]
+        },
+        "Building_Name": {
+          "type": "string",
+          "examples": [
+            "ハイブリッドカスケード事務所棟"
+          ]
+        },
+        "Project_Code": {
+          "type": "string",
+          "examples": [
+            "MBP-2026-001"
+          ]
+        },
+        "Client_Name": {
+          "type": "string",
+          "examples": [
+            "サンプル建設株式会社"
+          ]
+        },
+        "Architect_Name": {
+          "type": "string",
+          "examples": [
+            "Studio Cascade"
+          ]
+        },
+        "Created_Date": {
+          "type": "string",
+          "examples": [
+            "2026-05-07T00:00:00"
+          ]
+        },
+        "Modified_Date": {
+          "type": "string",
+          "examples": [
+            "2026-05-07T00:00:00"
+          ]
+        },
+        "Structure_Type": {
+          "type": "string",
+          "examples": [
+            "Mixed"
+          ]
+        },
+        "Stories_Above": {
+          "type": "integer",
+          "examples": [
+            3
+          ]
+        },
+        "Stories_Below": {
+          "type": "integer"
+        },
+        "Building_Use": {
+          "type": "string",
+          "examples": [
+            "Office"
+          ]
+        },
+        "Design_Standard": {
+          "type": "string",
+          "examples": [
+            "JPN_2024"
+          ]
+        },
+        "Seismic_Zone": {
+          "type": "string",
+          "examples": [
+            "Zone_A"
+          ]
+        },
+        "Site_Class": {
+          "type": "string",
+          "examples": [
+            "II"
+          ]
+        },
+        "Seismic_System_X": {
+          "type": "string",
+          "examples": [
+            "Moment_Frame"
+          ]
+        },
+        "Seismic_System_Y": {
+          "type": "string",
+          "examples": [
+            "Braced_Frame"
+          ]
+        },
+        "Basic_Wind_Speed": {
+          "type": "number",
+          "examples": [
+            36.0
+          ]
+        },
+        "Terrain_Category": {
+          "type": "string",
+          "examples": [
+            "III"
+          ]
+        },
+        "Notes": {
+          "type": "string",
+          "examples": [
+            "段階セットバック・捻り小梁・吹抜け・片持ちバルコニーを備えた示範事務所"
+          ]
+        }
+      }
+    },
+    "Global": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "Origin_X": {
+          "type": "number"
+        },
+        "Origin_Y": {
+          "type": "number"
+        },
+        "UnitSystem": {
+          "type": "string",
+          "examples": [
+            "metric"
+          ]
+        },
+        "Origin_Z": {
+          "type": "number"
+        },
+        "North_Direction": {
+          "type": "string",
+          "examples": [
+            "Y+"
+          ]
+        },
+        "True_North_Angle": {
+          "type": "number"
+        }
+      }
+    },
+    "Grids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Axis": {
+            "type": "string",
+            "examples": [
+              "X"
+            ]
+          },
+          "Label": {
+            "type": "string",
+            "examples": [
+              "X1",
+              "X2"
+            ]
+          },
+          "Span": {
+            "type": "number",
+            "examples": [
+              8000.0,
+              7200.0
+            ]
+          }
+        }
+      }
+    },
+    "Levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Name": {
+            "type": "string",
+            "examples": [
+              "GL",
+              "1F"
+            ]
+          },
+          "Label": {
+            "type": "string",
+            "examples": [
+              "GL",
+              "1FL"
+            ]
+          },
+          "Height": {
+            "type": "number",
+            "examples": [
+              100.0,
+              4500.0
+            ]
+          },
+          "Top_of_Beam_Offset": {
+            "type": "number",
+            "examples": [
+              -200.0,
+              -50.0
+            ]
+          },
+          "SL_Offset": {
+            "type": "number",
+            "examples": [
+              -50.0
+            ]
+          },
+          "Level_Type": {
+            "type": "string",
+            "examples": [
+              "GL",
+              "Ground"
+            ]
+          },
+          "Is_GL": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          }
+        }
+      }
+    },
+    "Catalog_Column": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SC1",
+              "C1"
+            ]
+          },
+          "Mark": {
+            "type": "string",
+            "examples": [
+              "○",
+              "△"
+            ]
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "S",
+              "SRC"
+            ]
+          },
+          "Number_Of_Sections": {
+            "type": "string",
+            "examples": [
+              "1"
+            ]
+          },
+          "ShapeType_S": {
+            "type": "string",
+            "examples": [
+              "Box",
+              "H"
+            ]
+          },
+          "Section_Profile_S_Start": {
+            "type": "string",
+            "examples": [
+              "500x500x16",
+              "H-400x400x13x21"
+            ]
+          },
+          "Material_S": {
+            "type": "string",
+            "examples": [
+              "SN400",
+              "SN490"
+            ]
+          },
+          "ShapeType_RC": {
+            "type": "string",
+            "examples": [
+              "Rect"
+            ]
+          },
+          "Section_Profile_RC_Start": {
+            "type": "string",
+            "examples": [
+              "600x600"
+            ]
+          },
+          "Material_RC": {
+            "type": "string",
+            "examples": [
+              "Fc24"
+            ]
+          },
+          "Rebar_Main_X": {
+            "type": "string",
+            "examples": [
+              "12-D29"
+            ]
+          },
+          "Rebar_Main_Y": {
+            "type": "string",
+            "examples": [
+              "12-D29"
+            ]
+          },
+          "Rebar_Hoop": {
+            "type": "string",
+            "examples": [
+              "4-D13@100"
+            ]
+          },
+          "ShapeType_W": {
+            "type": "string"
+          },
+          "Section_Profile_W_Start": {
+            "type": "string"
+          },
+          "Material_W": {
+            "type": "string"
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "S_Column_Box",
+              "Column_SRC_600"
+            ]
+          },
+          "A_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              218.7,
+              246.0
+            ]
+          },
+          "Ix_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              66600.0,
+              60500.0
+            ]
+          },
+          "Iy_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              22400.0,
+              60500.0
+            ]
+          },
+          "Zx_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              3540.0,
+              3380.0
+            ]
+          },
+          "Weight_Per_M": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              172.0,
+              193.0
+            ]
+          },
+          "Width_Thickness_Class": {
+            "type": "string",
+            "examples": [
+              "FA"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "1F・2F 共用 SRC 主柱",
+              "3F 上層 S 角形鋼管柱"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_MainBeam": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SGX1",
+              "SGX2"
+            ]
+          },
+          "Mark": {
+            "type": "string",
+            "examples": [
+              "■"
+            ]
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "S"
+            ]
+          },
+          "Number_Of_Sections": {
+            "type": "string",
+            "examples": [
+              "1",
+              "3"
+            ]
+          },
+          "ShapeType_S": {
+            "type": "string",
+            "examples": [
+              "H"
+            ]
+          },
+          "Section_Profile_S_Start": {
+            "type": "string",
+            "examples": [
+              "588x300x12x20"
+            ]
+          },
+          "Section_Profile_S_Middle": {
+            "type": "string",
+            "examples": [
+              "488x300x11x18"
+            ]
+          },
+          "Section_Profile_S_End": {
+            "type": "string",
+            "examples": [
+              "588x300x12x20"
+            ]
+          },
+          "Material_S": {
+            "type": "string",
+            "examples": [
+              "SN400"
+            ]
+          },
+          "ShapeType_RC": {
+            "type": "string"
+          },
+          "Section_Profile_RC_Start": {
+            "type": "string"
+          },
+          "Section_Profile_RC_Middle": {
+            "type": "string"
+          },
+          "Section_Profile_RC_End": {
+            "type": "string"
+          },
+          "Material_RC": {
+            "type": "string"
+          },
+          "Rebar_Main_Top_Start": {
+            "type": "string"
+          },
+          "Rebar_Main_Top_Middle": {
+            "type": "string"
+          },
+          "Rebar_Main_Top_End": {
+            "type": "string"
+          },
+          "Rebar_Main_Bottom_Start": {
+            "type": "string"
+          },
+          "Rebar_Main_Bottom_Middle": {
+            "type": "string"
+          },
+          "Rebar_Main_Bottom_End": {
+            "type": "string"
+          },
+          "Rebar_Stirrup_Start": {
+            "type": "string"
+          },
+          "Rebar_Stirrup_Middle": {
+            "type": "string"
+          },
+          "Rebar_Stirrup_End": {
+            "type": "string"
+          },
+          "ShapeType_W": {
+            "type": "string"
+          },
+          "Section_Profile_W_Start": {
+            "type": "string"
+          },
+          "Section_Profile_W_Middle": {
+            "type": "string"
+          },
+          "Section_Profile_W_End": {
+            "type": "string"
+          },
+          "Material_W": {
+            "type": "string"
+          },
+          "Taper_Length_Start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1500.0
+            ]
+          },
+          "Taper_Length_End": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1500.0
+            ]
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "S_Beam_H"
+            ]
+          },
+          "A_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              235.5,
+              169.4
+            ]
+          },
+          "Ix_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              201000.0,
+              103000.0
+            ]
+          },
+          "Iy_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              10800.0,
+              5710.0
+            ]
+          },
+          "Zx_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              5760.0,
+              3690.0
+            ]
+          },
+          "Weight_Per_M": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              185.0,
+              133.0
+            ]
+          },
+          "Width_Thickness_Class": {
+            "type": "string",
+            "examples": [
+              "FA"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "主桁（X 方向）",
+              "副桁（Y 方向）"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_SecondaryBeam": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SB1",
+              "SB2"
+            ]
+          },
+          "Mark": {
+            "type": "string",
+            "examples": [
+              "□"
+            ]
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "S"
+            ]
+          },
+          "Number_Of_Sections": {
+            "type": "string",
+            "examples": [
+              "1"
+            ]
+          },
+          "ShapeType_S": {
+            "type": "string",
+            "examples": [
+              "H"
+            ]
+          },
+          "Section_Profile_S_Start": {
+            "type": "string",
+            "examples": [
+              "400x200x8x13",
+              "600x200x8x13"
+            ]
+          },
+          "Section_Profile_S_Middle": {
+            "type": "string"
+          },
+          "Section_Profile_S_End": {
+            "type": "string"
+          },
+          "Material_S": {
+            "type": "string",
+            "examples": [
+              "SS400",
+              "SN400"
+            ]
+          },
+          "ShapeType_RC": {
+            "type": "string"
+          },
+          "Section_Profile_RC_Start": {
+            "type": "string"
+          },
+          "Section_Profile_RC_Middle": {
+            "type": "string"
+          },
+          "Section_Profile_RC_End": {
+            "type": "string"
+          },
+          "Material_RC": {
+            "type": "string"
+          },
+          "Rebar_Main_Top_Start": {
+            "type": "string"
+          },
+          "Rebar_Main_Top_Middle": {
+            "type": "string"
+          },
+          "Rebar_Main_Top_End": {
+            "type": "string"
+          },
+          "Rebar_Main_Bottom_Start": {
+            "type": "string"
+          },
+          "Rebar_Main_Bottom_Middle": {
+            "type": "string"
+          },
+          "Rebar_Main_Bottom_End": {
+            "type": "string"
+          },
+          "Rebar_Stirrup_Start": {
+            "type": "string"
+          },
+          "Rebar_Stirrup_Middle": {
+            "type": "string"
+          },
+          "Rebar_Stirrup_End": {
+            "type": "string"
+          },
+          "ShapeType_W": {
+            "type": "string"
+          },
+          "Section_Profile_W_Start": {
+            "type": "string"
+          },
+          "Section_Profile_W_Middle": {
+            "type": "string"
+          },
+          "Section_Profile_W_End": {
+            "type": "string"
+          },
+          "Material_W": {
+            "type": "string"
+          },
+          "Taper_Length_Start": {
+            "type": [
+              "null"
+            ]
+          },
+          "Taper_Length_End": {
+            "type": [
+              "null"
+            ]
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "S_Beam_H",
+              "SecondaryBeam_H-450x200x9x14"
+            ]
+          },
+          "A_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              91.7,
+              82.0
+            ]
+          },
+          "Ix_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              31700.0,
+              23500.0
+            ]
+          },
+          "Iy_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1870.0,
+              1740.0
+            ]
+          },
+          "Zx_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1490.0,
+              1200.0
+            ]
+          },
+          "Weight_Per_M": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              72.0,
+              64.4
+            ]
+          },
+          "Width_Thickness_Class": {
+            "type": "string",
+            "examples": [
+              "FA"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "標準小梁",
+              "短スパン用"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_Brace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "BR1"
+            ]
+          },
+          "Mark": {
+            "type": "string",
+            "examples": [
+              "▲"
+            ]
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "S"
+            ]
+          },
+          "Number_Of_Sections": {
+            "type": "string",
+            "examples": [
+              "1"
+            ]
+          },
+          "ShapeType_S": {
+            "type": "string",
+            "examples": [
+              "Box",
+              "H"
+            ]
+          },
+          "Section_Profile_S_Start": {
+            "type": "string",
+            "examples": [
+              "300x300x12",
+              "H-200x200x8x12"
+            ]
+          },
+          "Section_Profile_S_End": {
+            "type": "string"
+          },
+          "Material_S": {
+            "type": "string",
+            "examples": [
+              "SN400",
+              "SN490"
+            ]
+          },
+          "ShapeType_RC": {
+            "type": "string"
+          },
+          "Section_Profile_RC_Start": {
+            "type": "string"
+          },
+          "Section_Profile_RC_End": {
+            "type": "string"
+          },
+          "Material_RC": {
+            "type": "string"
+          },
+          "Rebar_Main": {
+            "type": "string"
+          },
+          "Rebar_Tie": {
+            "type": "string"
+          },
+          "ShapeType_W": {
+            "type": "string"
+          },
+          "Section_Profile_W_Start": {
+            "type": "string"
+          },
+          "Section_Profile_W_End": {
+            "type": "string"
+          },
+          "Material_W": {
+            "type": "string"
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "S_Brace_B",
+              "Brace_H_200"
+            ]
+          },
+          "A_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              63.5
+            ]
+          },
+          "Ix_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              4720.0
+            ]
+          },
+          "Iy_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1600.0
+            ]
+          },
+          "Zx_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              472.0
+            ]
+          },
+          "Weight_Per_M": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              49.9
+            ]
+          },
+          "Width_Thickness_Class": {
+            "type": "string",
+            "examples": [
+              "FA"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "コア部対角ブレース"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_Post": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SP1",
+              "P1"
+            ]
+          },
+          "Mark": {
+            "type": "string",
+            "examples": [
+              "○"
+            ]
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "S"
+            ]
+          },
+          "Number_Of_Sections": {
+            "type": "string",
+            "examples": [
+              "1"
+            ]
+          },
+          "ShapeType_S": {
+            "type": "string",
+            "examples": [
+              "Box",
+              "H"
+            ]
+          },
+          "Section_Profile_S_Start": {
+            "type": "string",
+            "examples": [
+              "200x200x12",
+              "H-150x150x7x10"
+            ]
+          },
+          "Material_S": {
+            "type": "string",
+            "examples": [
+              "SN400",
+              "SN490"
+            ]
+          },
+          "ShapeType_RC": {
+            "type": "string"
+          },
+          "Section_Profile_RC_Start": {
+            "type": "string"
+          },
+          "Material_RC": {
+            "type": "string"
+          },
+          "Rebar_Main_X": {
+            "type": "string"
+          },
+          "Rebar_Main_Y": {
+            "type": "string"
+          },
+          "Rebar_Hoop": {
+            "type": "string"
+          },
+          "ShapeType_W": {
+            "type": "string"
+          },
+          "Section_Profile_W_Start": {
+            "type": "string"
+          },
+          "Material_W": {
+            "type": "string"
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "Post_H_150"
+            ]
+          },
+          "A_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              40.1
+            ]
+          },
+          "Ix_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1640.0
+            ]
+          },
+          "Iy_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              563.0
+            ]
+          },
+          "Zx_S": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              219.0
+            ]
+          },
+          "Weight_Per_M": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              31.5
+            ]
+          },
+          "Width_Thickness_Class": {
+            "type": "string",
+            "examples": [
+              "FA"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "間柱（外周壁支持）"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_Wall": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "W15",
+              "W200"
+            ]
+          },
+          "Mark": {
+            "type": "string",
+            "examples": [
+              "▤"
+            ]
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "RC"
+            ]
+          },
+          "Number_Of_Sections": {
+            "type": "string",
+            "examples": [
+              "1"
+            ]
+          },
+          "Section_Profile_RC_Start": {
+            "type": "string",
+            "examples": [
+              "150",
+              "200"
+            ]
+          },
+          "ShapeType_RC": {
+            "type": "string",
+            "examples": [
+              "Rect"
+            ]
+          },
+          "Material_RC": {
+            "type": "string",
+            "examples": [
+              "Fc24"
+            ]
+          },
+          "Rebar_Vertical": {
+            "type": "string",
+            "examples": [
+              "2-D13@200"
+            ]
+          },
+          "Rebar_Horizontal": {
+            "type": "string",
+            "examples": [
+              "2-D13@200"
+            ]
+          },
+          "Rebar_Opening_Vertical": {
+            "type": "string",
+            "examples": [
+              "4-D19"
+            ]
+          },
+          "Rebar_Opening_Horizontal": {
+            "type": "string",
+            "examples": [
+              "4-D19"
+            ]
+          },
+          "Rebar_Opening_Diagonal": {
+            "type": "string",
+            "examples": [
+              "2-D19"
+            ]
+          },
+          "Rebar_Tie": {
+            "type": "string",
+            "examples": [
+              "D10@300"
+            ]
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "Wall_RC_200"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "コア耐震壁 t=200"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_Slab": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "S15a",
+              "S15b"
+            ]
+          },
+          "Mark": {
+            "type": "string",
+            "examples": [
+              "/",
+              "//"
+            ]
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "RC"
+            ]
+          },
+          "Number_Of_Sections": {
+            "type": "string",
+            "examples": [
+              "1"
+            ]
+          },
+          "Section_Profile_RC_Start": {
+            "type": "string",
+            "examples": [
+              "150"
+            ]
+          },
+          "ShapeType_RC": {
+            "type": "string",
+            "examples": [
+              "Rect"
+            ]
+          },
+          "Material_RC": {
+            "type": "string",
+            "examples": [
+              "Fc24"
+            ]
+          },
+          "Rebar_Top_Short": {
+            "type": "string",
+            "examples": [
+              "D10D13@200"
+            ]
+          },
+          "Rebar_Top_Long": {
+            "type": "string",
+            "examples": [
+              "D10D13@200"
+            ]
+          },
+          "Rebar_Bottom_Short": {
+            "type": "string",
+            "examples": [
+              "D10D13@200"
+            ]
+          },
+          "Rebar_Bottom_Long": {
+            "type": "string",
+            "examples": [
+              "D10D13@200"
+            ]
+          },
+          "Load_ID": {
+            "type": "string",
+            "examples": [
+              "LD1",
+              "LD2"
+            ]
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "RC_Slab"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "標準スラブ t=150",
+              "重荷重スラブ（廊下・機械室）"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_Material": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Material_ID": {
+            "type": "string",
+            "examples": [
+              "SN400",
+              "SN490"
+            ]
+          },
+          "Category": {
+            "type": "string",
+            "examples": [
+              "Steel"
+            ]
+          },
+          "Density": {
+            "type": "number",
+            "examples": [
+              7850.0
+            ]
+          },
+          "CO2_Factor": {
+            "type": "number",
+            "examples": [
+              1.54,
+              1.6
+            ]
+          },
+          "Unit": {
+            "type": "string",
+            "examples": [
+              "kg-CO2e/kg"
+            ]
+          },
+          "E_Modulus": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              205000.0,
+              23500.0
+            ]
+          },
+          "G_Modulus": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              79000.0,
+              9800.0
+            ]
+          },
+          "Poisson_Ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              0.3,
+              0.2
+            ]
+          },
+          "Standard": {
+            "type": "string",
+            "examples": [
+              "JIS G 3136",
+              "JIS A 5308"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "建築構造用圧延鋼材",
+              "普通コンクリート Fc24"
+            ]
+          },
+          "Fy": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              325.0
+            ]
+          },
+          "Fu": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              490.0
+            ]
+          },
+          "Fc": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              24.0,
+              36.0
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_IsolatedFoundation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "F1"
+            ]
+          },
+          "Mark": {
+            "type": "string"
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "RC"
+            ]
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "Foundation_Iso_2500"
+            ]
+          },
+          "Shape": {
+            "type": "string",
+            "examples": [
+              "Rect"
+            ]
+          },
+          "Width_X": {
+            "type": "number",
+            "examples": [
+              2500.0
+            ]
+          },
+          "Width_Y": {
+            "type": "number",
+            "examples": [
+              2500.0
+            ]
+          },
+          "Depth": {
+            "type": "number",
+            "examples": [
+              800.0
+            ]
+          },
+          "Depth_Step1": {
+            "type": "number"
+          },
+          "Embed_Depth": {
+            "type": "number",
+            "examples": [
+              1500.0
+            ]
+          },
+          "Pedestal_Width_X": {
+            "type": "number",
+            "examples": [
+              800.0
+            ]
+          },
+          "Pedestal_Width_Y": {
+            "type": "number",
+            "examples": [
+              800.0
+            ]
+          },
+          "Pedestal_Height": {
+            "type": "number",
+            "examples": [
+              700.0
+            ]
+          },
+          "Material_RC": {
+            "type": "string",
+            "examples": [
+              "Fc24"
+            ]
+          },
+          "Rebar_Bottom_X": {
+            "type": "string",
+            "examples": [
+              "8-D22@250"
+            ]
+          },
+          "Rebar_Bottom_Y": {
+            "type": "string",
+            "examples": [
+              "8-D22@250"
+            ]
+          },
+          "Rebar_Top_X": {
+            "type": "string",
+            "examples": [
+              "5-D16@300"
+            ]
+          },
+          "Rebar_Top_Y": {
+            "type": "string",
+            "examples": [
+              "5-D16@300"
+            ]
+          },
+          "Cover_Bottom": {
+            "type": "number",
+            "examples": [
+              60.0
+            ]
+          },
+          "Bearing_Capacity": {
+            "type": "number",
+            "examples": [
+              200.0
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "外周柱直下"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_StripFoundation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SF1"
+            ]
+          },
+          "Mark": {
+            "type": "string"
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "RC"
+            ]
+          },
+          "Revit_Family": {
+            "type": "string"
+          },
+          "Footing_Width": {
+            "type": "number",
+            "examples": [
+              600.0
+            ]
+          },
+          "Footing_Depth": {
+            "type": "number",
+            "examples": [
+              200.0
+            ]
+          },
+          "Stem_Width": {
+            "type": "number",
+            "examples": [
+              150.0
+            ]
+          },
+          "Stem_Height": {
+            "type": "number",
+            "examples": [
+              400.0
+            ]
+          },
+          "Embed_Depth": {
+            "type": "number",
+            "examples": [
+              600.0
+            ]
+          },
+          "Material_RC": {
+            "type": "string",
+            "examples": [
+              "Fc24"
+            ]
+          },
+          "Rebar_Main_Top": {
+            "type": "string",
+            "examples": [
+              "2-D13"
+            ]
+          },
+          "Rebar_Main_Bottom": {
+            "type": "string",
+            "examples": [
+              "2-D16"
+            ]
+          },
+          "Rebar_Stirrup": {
+            "type": "string",
+            "examples": [
+              "D10@200"
+            ]
+          },
+          "Rebar_Footing_Bottom": {
+            "type": "string",
+            "examples": [
+              "D13@200"
+            ]
+          },
+          "Cover_Bottom": {
+            "type": "number",
+            "examples": [
+              60.0
+            ]
+          },
+          "Cover_Side": {
+            "type": "number",
+            "examples": [
+              50.0
+            ]
+          },
+          "Bearing_Capacity": {
+            "type": "number",
+            "examples": [
+              50.0
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "外周布基礎（連続フーチング）"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_MatFoundation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "MF1"
+            ]
+          },
+          "Mark": {
+            "type": "string"
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "RC"
+            ]
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "Foundation_Mat_500"
+            ]
+          },
+          "Slab_Thickness": {
+            "type": "number",
+            "examples": [
+              500.0
+            ]
+          },
+          "Downstand_Depth": {
+            "type": "number",
+            "examples": [
+              800.0
+            ]
+          },
+          "Downstand_Width": {
+            "type": "number",
+            "examples": [
+              600.0
+            ]
+          },
+          "Material_RC": {
+            "type": "string",
+            "examples": [
+              "Fc24"
+            ]
+          },
+          "Rebar_Top_Short": {
+            "type": "string",
+            "examples": [
+              "D16@200"
+            ]
+          },
+          "Rebar_Top_Long": {
+            "type": "string",
+            "examples": [
+              "D16@200"
+            ]
+          },
+          "Rebar_Bottom_Short": {
+            "type": "string",
+            "examples": [
+              "D19@200"
+            ]
+          },
+          "Rebar_Bottom_Long": {
+            "type": "string",
+            "examples": [
+              "D19@200"
+            ]
+          },
+          "Cover_Bottom": {
+            "type": "number",
+            "examples": [
+              60.0
+            ]
+          },
+          "Cover_Top": {
+            "type": "number",
+            "examples": [
+              40.0
+            ]
+          },
+          "Bearing_Capacity": {
+            "type": "number",
+            "examples": [
+              150.0
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "中央コア部マット基礎 t=500"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_Pile": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "PHC400"
+            ]
+          },
+          "Mark": {
+            "type": "string"
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "RC"
+            ]
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "Pile_PHC_400"
+            ]
+          },
+          "Pile_Type": {
+            "type": "string",
+            "examples": [
+              "PHC"
+            ]
+          },
+          "Diameter": {
+            "type": "number",
+            "examples": [
+              400.0
+            ]
+          },
+          "Length": {
+            "type": "number",
+            "examples": [
+              25000.0
+            ]
+          },
+          "Pile_Grade": {
+            "type": "string",
+            "examples": [
+              "C種"
+            ]
+          },
+          "Wall_Thickness": {
+            "type": "number",
+            "examples": [
+              65.0
+            ]
+          },
+          "Joint_Type": {
+            "type": "string",
+            "examples": [
+              "Welded"
+            ]
+          },
+          "Material_RC": {
+            "type": "string",
+            "examples": [
+              "Fc36"
+            ]
+          },
+          "Rebar_Main": {
+            "type": "string",
+            "examples": [
+              "12-D19"
+            ]
+          },
+          "Rebar_Spiral": {
+            "type": "string",
+            "examples": [
+              "D10@100"
+            ]
+          },
+          "Cover": {
+            "type": "number",
+            "examples": [
+              40.0
+            ]
+          },
+          "Support_Type": {
+            "type": "string",
+            "examples": [
+              "End_Bearing"
+            ]
+          },
+          "Design_Load": {
+            "type": "number",
+            "examples": [
+              800.0
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "PHC 杭 φ400 L=25m"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_Connection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "CN1",
+              "CN2"
+            ]
+          },
+          "Member_Type": {
+            "type": "string",
+            "examples": [
+              "S"
+            ]
+          },
+          "Revit_Family": {
+            "type": "string",
+            "examples": [
+              "Conn_ColumnBase_Fixed",
+              "Conn_BeamEnd_Pin"
+            ]
+          },
+          "Connection_Type": {
+            "type": "string",
+            "examples": [
+              "Column_Base_Fixed",
+              "Beam_End_Pin"
+            ]
+          },
+          "Bolt_Grade": {
+            "type": "string",
+            "examples": [
+              "F10T"
+            ]
+          },
+          "Weld_Type": {
+            "type": "string",
+            "examples": [
+              "Full_Penetration",
+              "Fillet"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "柱脚固定",
+              "梁端ピン接合"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_WallLoad": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Load_ID": {
+            "type": "string",
+            "examples": [
+              "WL1",
+              "WL2"
+            ]
+          },
+          "Description": {
+            "type": "string",
+            "examples": [
+              "外壁 ALC t=100",
+              "間仕切壁（軽量鉄骨下地）"
+            ]
+          },
+          "DL_Area": {
+            "type": "number",
+            "examples": [
+              1.0,
+              0.5
+            ]
+          },
+          "LL_Area": {
+            "type": "number"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "外周押出成形 ALC",
+              "コアまわり間仕切"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_PointLoad": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Load_ID": {
+            "type": "string",
+            "examples": [
+              "PL1"
+            ]
+          },
+          "Description": {
+            "type": "string",
+            "examples": [
+              "空調機ユニット"
+            ]
+          },
+          "P_Dead": {
+            "type": "number",
+            "examples": [
+              10.0
+            ]
+          },
+          "P_Live": {
+            "type": "number"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "RF 機械室"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Catalog_LineLoad": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Load_ID": {
+            "type": "string",
+            "examples": [
+              "LL1"
+            ]
+          },
+          "Description": {
+            "type": "string",
+            "examples": [
+              "間仕切壁線荷重"
+            ]
+          },
+          "W_Dead": {
+            "type": "number",
+            "examples": [
+              2.0
+            ]
+          },
+          "W_Live": {
+            "type": "number"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "オフィス間仕切"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Load_Setting": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "Empty in template; structure inferred from C# class. See data classes for details."
+      }
+    },
+    "Load_Settings_JPN": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Load_ID": {
+            "type": "string",
+            "examples": [
+              "LD1",
+              "LD2"
+            ]
+          },
+          "Room_Name": {
+            "type": "string",
+            "examples": [
+              "Office",
+              "Corridor"
+            ]
+          },
+          "DL": {
+            "type": "number",
+            "examples": [
+              100.0,
+              150.0
+            ]
+          },
+          "LL_Floor": {
+            "type": "number",
+            "examples": [
+              2900.0,
+              3500.0
+            ]
+          },
+          "LL_Frame": {
+            "type": "number",
+            "examples": [
+              1800.0,
+              3200.0
+            ]
+          },
+          "LL_Seismic": {
+            "type": "number",
+            "examples": [
+              800.0,
+              2100.0
+            ]
+          },
+          "Is_Roof": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "Snow_Zone_ID": {
+            "type": "string",
+            "examples": [
+              "SN1"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "事務室",
+              "廊下"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Load_Settings_INT": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "Empty in template; structure inferred from C# class. See data classes for details."
+      }
+    },
+    "Snow_Load_Settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Zone_ID": {
+            "type": "string",
+            "examples": [
+              "SN1"
+            ]
+          },
+          "Description": {
+            "type": "string",
+            "examples": [
+              "一般地域 50cm"
+            ]
+          },
+          "Ground_Depth_cm": {
+            "type": "number",
+            "examples": [
+              50.0
+            ]
+          },
+          "Unit_Load": {
+            "type": "number",
+            "examples": [
+              0.02
+            ]
+          },
+          "Reduction_Factor": {
+            "type": "number",
+            "examples": [
+              1.0
+            ]
+          },
+          "Snow_Load_kPa": {
+            "type": "number",
+            "examples": [
+              1.0
+            ]
+          },
+          "Ground_Load_kPa": {
+            "type": "number",
+            "examples": [
+              1.0
+            ]
+          },
+          "Load_Case_Name": {
+            "type": "string",
+            "examples": [
+              "SL"
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "一般地域"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Load_Combinations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Combo_ID": {
+            "type": "string",
+            "examples": [
+              "LC1",
+              "LC2"
+            ]
+          },
+          "Name": {
+            "type": "string",
+            "examples": [
+              "Long-term G+P",
+              "Seismic X+"
+            ]
+          },
+          "Combo_Type": {
+            "type": "string",
+            "examples": [
+              "Linear Add"
+            ]
+          },
+          "Case_Name": {
+            "type": "string",
+            "examples": [
+              "DL",
+              "LL"
+            ]
+          },
+          "Factor": {
+            "type": "number",
+            "examples": [
+              1.0
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "長期",
+              "地震時 X 方向"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_Column": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F"
+            ]
+          },
+          "Grid_Intersection": {
+            "type": "string",
+            "examples": [
+              "X1-Y1",
+              "X1-Y2"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SC1"
+            ]
+          },
+          "Column_Base_Type": {
+            "type": "string",
+            "examples": [
+              "Fixed"
+            ]
+          },
+          "Rotation": {
+            "type": "number"
+          },
+          "Offset_X": {
+            "type": "number"
+          },
+          "Offset_Y": {
+            "type": "number"
+          },
+          "Offset_Base": {
+            "type": "number"
+          },
+          "Offset_Top": {
+            "type": "number"
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string"
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_MainBeam": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "2F"
+            ]
+          },
+          "Start_Grid": {
+            "type": "string",
+            "examples": [
+              "X1-Y1",
+              "X2-Y1"
+            ]
+          },
+          "End_Grid": {
+            "type": "string",
+            "examples": [
+              "X2-Y1",
+              "X3-Y1"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SGX1",
+              "SGX2"
+            ]
+          },
+          "Offset_Start_X": {
+            "type": "number"
+          },
+          "Offset_Start_Y": {
+            "type": "number"
+          },
+          "Offset_Start_Z": {
+            "type": "number"
+          },
+          "Offset_End_X": {
+            "type": "number"
+          },
+          "Offset_End_Y": {
+            "type": "number"
+          },
+          "Offset_End_Z": {
+            "type": "number"
+          },
+          "Rotation": {
+            "type": "number"
+          },
+          "Joint_Start": {
+            "type": "string",
+            "examples": [
+              "Rigid"
+            ]
+          },
+          "Joint_End": {
+            "type": "string",
+            "examples": [
+              "Rigid"
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string"
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_SecondaryBeam": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "2F"
+            ]
+          },
+          "Area_Code": {
+            "type": "string",
+            "examples": [
+              "X2Y1-X3Y2",
+              "X3Y1-X4Y2"
+            ]
+          },
+          "Direction": {
+            "type": "string",
+            "examples": [
+              "X"
+            ]
+          },
+          "Division": {
+            "type": "integer",
+            "examples": [
+              2
+            ]
+          },
+          "Spans": {
+            "type": "array",
+            "examples": [
+              [
+                {
+                  "Span_Index": 1,
+                  "Type_ID": "SB1",
+                  "Slab_Type_ID": "S15a",
+                  "Offset_Start_Z": 0.0,
+                  "Offset_End_Z": 0.0,
+                  "Offset_Slab_Z": 0.0,
+                  "Rotation": 0.0
+                },
+                {
+                  "Span_Index": 2,
+                  "Type_ID": "SB2",
+                  "Slab_Type_ID": "S15b",
+                  "Offset_Start_Z": 0.0,
+                  "Offset_End_Z": 0.0,
+                  "Offset_Slab_Z": 0.0,
+                  "Rotation": 0.0
+                }
+              ]
+            ]
+          },
+          "Trailing_Slab_Type_ID": {
+            "type": "string",
+            "examples": [
+              "S15c"
+            ]
+          },
+          "Trailing_Offset_Slab_Z": {
+            "type": "number"
+          },
+          "Joint_Start": {
+            "type": "string",
+            "examples": [
+              "Pin"
+            ]
+          },
+          "Joint_End": {
+            "type": "string",
+            "examples": [
+              "Pin"
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string"
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_TertiaryBeam": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "2F"
+            ]
+          },
+          "Parent_Instance_ID": {
+            "type": "string"
+          },
+          "Parent_Area_Code": {
+            "type": "string",
+            "examples": [
+              "X1Y2-X2Y3"
+            ]
+          },
+          "Parent_Direction": {
+            "type": "string",
+            "examples": [
+              "X"
+            ]
+          },
+          "Parent_Span_Index": {
+            "type": "integer",
+            "examples": [
+              2
+            ]
+          },
+          "Direction": {
+            "type": "string",
+            "examples": [
+              "Y"
+            ]
+          },
+          "Division": {
+            "type": "integer",
+            "examples": [
+              2
+            ]
+          },
+          "Spans": {
+            "type": "array",
+            "examples": [
+              [
+                {
+                  "Span_Index": 1,
+                  "Type_ID": "SB3",
+                  "Slab_Type_ID": "S150",
+                  "Offset_Start_Z": 0.0,
+                  "Offset_End_Z": 0.0,
+                  "Offset_Slab_Z": 0.0,
+                  "Rotation": 0.0
+                },
+                {
+                  "Span_Index": 2,
+                  "Type_ID": "SB3",
+                  "Slab_Type_ID": "S150",
+                  "Offset_Start_Z": 0.0,
+                  "Offset_End_Z": 0.0,
+                  "Offset_Slab_Z": 0.0,
+                  "Rotation": 0.0
+                }
+              ]
+            ]
+          },
+          "Trailing_Slab_Type_ID": {
+            "type": "string",
+            "examples": [
+              "S150"
+            ]
+          },
+          "Trailing_Offset_Slab_Z": {
+            "type": "number"
+          },
+          "Joint_Start": {
+            "type": "string",
+            "examples": [
+              "Pin"
+            ]
+          },
+          "Joint_End": {
+            "type": "string",
+            "examples": [
+              "Pin"
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string"
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_CantileverBeam": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "2F"
+            ]
+          },
+          "Type": {
+            "type": "string",
+            "examples": [
+              "Beam",
+              "BeamNose"
+            ]
+          },
+          "Base_Grid": {
+            "type": "string",
+            "examples": [
+              "X1-Y1",
+              "X2-Y1"
+            ]
+          },
+          "Direction": {
+            "type": "string",
+            "examples": [
+              "Y-"
+            ]
+          },
+          "Length": {
+            "type": "number",
+            "examples": [
+              2500.0,
+              1500.0
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SCG1",
+              "SB1"
+            ]
+          },
+          "Offset_Start_X": {
+            "type": "number"
+          },
+          "Offset_Start_Y": {
+            "type": "number"
+          },
+          "Offset_Start_Z": {
+            "type": "number"
+          },
+          "Offset_End_X": {
+            "type": "number"
+          },
+          "Offset_End_Y": {
+            "type": "number"
+          },
+          "Offset_End_Z": {
+            "type": "number"
+          },
+          "Rotation": {
+            "type": "number"
+          },
+          "Joint_Start": {
+            "type": "string",
+            "examples": [
+              "Rigid"
+            ]
+          },
+          "Joint_End": {
+            "type": "string",
+            "examples": [
+              "Rigid"
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "北面バルコニー梁 (West)",
+              "北面バルコニー梁 (Center-West)"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_Brace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F",
+              "2F"
+            ]
+          },
+          "Start_Grid": {
+            "type": "string",
+            "examples": [
+              "X1-Y2"
+            ]
+          },
+          "End_Grid": {
+            "type": "string",
+            "examples": [
+              "X1-Y1"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "BR1"
+            ]
+          },
+          "Type": {
+            "type": "string",
+            "examples": [
+              "Single"
+            ]
+          },
+          "Offset_Start_X": {
+            "type": "number"
+          },
+          "Offset_Start_Y": {
+            "type": "number"
+          },
+          "Offset_Start_Z": {
+            "type": "number"
+          },
+          "Offset_End_X": {
+            "type": "number"
+          },
+          "Offset_End_Y": {
+            "type": "number"
+          },
+          "Offset_End_Z": {
+            "type": "number"
+          },
+          "Rotation": {
+            "type": "number"
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "1F コア対角ブレース",
+              "2F コア対角ブレース"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_Post": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F"
+            ]
+          },
+          "Grid_Intersection": {
+            "type": "string",
+            "examples": [
+              "X1-Y1",
+              "X2-Y1"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SP1",
+              "P1"
+            ]
+          },
+          "Position_X": {
+            "type": "number"
+          },
+          "Position_Y": {
+            "type": "number",
+            "examples": [
+              -2500.0
+            ]
+          },
+          "Rotation": {
+            "type": "number"
+          },
+          "Offset_Base": {
+            "type": "number"
+          },
+          "Offset_Top": {
+            "type": "number"
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "外周間柱（西北角）"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_Wall": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F",
+              "2F"
+            ]
+          },
+          "Start_Grid": {
+            "type": "string",
+            "examples": [
+              "X2-Y1"
+            ]
+          },
+          "End_Grid": {
+            "type": "string",
+            "examples": [
+              "X3-Y1"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "W15"
+            ]
+          },
+          "Offset_Start_X": {
+            "type": "number"
+          },
+          "Offset_Start_Y": {
+            "type": "number"
+          },
+          "Offset_End_X": {
+            "type": "number"
+          },
+          "Offset_End_Y": {
+            "type": "number"
+          },
+          "Wall_Load_ID": {
+            "type": "string",
+            "examples": [
+              "WL1"
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "コア耐震壁（南）",
+              "コア耐震壁（西）"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_WallOpening": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string",
+            "examples": [
+              "218e35cf-cb8e-428b-9885-24994998b0c8",
+              "d5774dd9-1757-49e2-a363-215b8d0b207d"
+            ]
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F",
+              "2F"
+            ]
+          },
+          "Start_Grid": {
+            "type": "string",
+            "examples": [
+              "X2-Y2",
+              "X2-Y1"
+            ]
+          },
+          "End_Grid": {
+            "type": "string",
+            "examples": [
+              "X3-Y2",
+              "X2-Y2"
+            ]
+          },
+          "Offset_From_Start": {
+            "type": "number",
+            "examples": [
+              2000.0,
+              1500.0
+            ]
+          },
+          "Width": {
+            "type": "number",
+            "examples": [
+              1800.0,
+              1200.0
+            ]
+          },
+          "Height": {
+            "type": "number",
+            "examples": [
+              2200.0,
+              1500.0
+            ]
+          },
+          "Sill_Height_From_FL": {
+            "type": "number",
+            "examples": [
+              900.0
+            ]
+          },
+          "Opening_Type": {
+            "type": "string",
+            "examples": [
+              "Door",
+              "Window"
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "コア入口ドア",
+              "1F 西側コア窓"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          },
+          "Parent_Instance_ID": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Layout_Slab": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "2F",
+              "1F"
+            ]
+          },
+          "Area_Code": {
+            "type": "string",
+            "examples": [
+              "X1Y1-X2Y2",
+              "X1Y2-X2Y3"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "S15a",
+              "S150"
+            ]
+          },
+          "Offset_Z": {
+            "type": "number"
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string"
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_SlabOpening": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string",
+            "examples": [
+              "e6075cdf-f737-4e27-9c5c-de9d2c11bfc7"
+            ]
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F",
+              "2F"
+            ]
+          },
+          "Area_Code": {
+            "type": "string",
+            "examples": [
+              "X2Y1-X3Y2",
+              "X1Y1-X2Y2"
+            ]
+          },
+          "Center_X": {
+            "type": "number",
+            "examples": [
+              3000.0,
+              4000.0
+            ]
+          },
+          "Center_Y": {
+            "type": "number",
+            "examples": [
+              3000.0,
+              4000.0
+            ]
+          },
+          "Width": {
+            "type": "number",
+            "examples": [
+              2000.0,
+              1500.0
+            ]
+          },
+          "Depth": {
+            "type": "number",
+            "examples": [
+              1500.0
+            ]
+          },
+          "Shape": {
+            "type": "string",
+            "examples": [
+              "Rect"
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "階段室開口（コア）",
+              "吹抜（2F→3F）"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_CantileverSlab": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "2F",
+              "1F"
+            ]
+          },
+          "Base_Grid": {
+            "type": "string",
+            "examples": [
+              "X1Y1-X2Y1",
+              "X1-Y3"
+            ]
+          },
+          "Direction": {
+            "type": "string",
+            "examples": [
+              "Y-",
+              "Y+"
+            ]
+          },
+          "Length": {
+            "type": "number",
+            "examples": [
+              2500.0,
+              1500.0
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "S15d",
+              "S150"
+            ]
+          },
+          "Offset_Z": {
+            "type": "number"
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "北面バルコニースラブ西",
+              "北面バルコニースラブ中央西"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_IsolatedFoundation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F"
+            ]
+          },
+          "Grid_Intersection": {
+            "type": "string",
+            "examples": [
+              "X1-Y1",
+              "X1-Y2"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "F1"
+            ]
+          },
+          "Offset_X": {
+            "type": "number"
+          },
+          "Offset_Y": {
+            "type": "number"
+          },
+          "Offset_Top": {
+            "type": "number",
+            "examples": [
+              -800.0
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string"
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_StripFoundation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string",
+            "examples": [
+              "fcff5051-4341-4e62-b008-7e45d716a007",
+              "a3ac312b-b93f-4d3f-a9fc-2063a346d1f6"
+            ]
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F"
+            ]
+          },
+          "Start_Grid": {
+            "type": "string",
+            "examples": [
+              "X1-Y1",
+              "X2-Y1"
+            ]
+          },
+          "End_Grid": {
+            "type": "string",
+            "examples": [
+              "X2-Y1",
+              "X3-Y1"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "SF1"
+            ]
+          },
+          "Offset_Start": {
+            "type": "number"
+          },
+          "Offset_End": {
+            "type": "number"
+          },
+          "Offset_Top": {
+            "type": "number"
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "外周南辺（西半）",
+              "外周南辺（東半）"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_MatFoundation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F"
+            ]
+          },
+          "Area_Code": {
+            "type": "string",
+            "examples": [
+              "X2Y1-X3Y2"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "MF1"
+            ]
+          },
+          "Offset_Z": {
+            "type": "number",
+            "examples": [
+              -500.0
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "中央コア部マット基礎"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_Pile": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F"
+            ]
+          },
+          "Grid_Intersection": {
+            "type": "string",
+            "examples": [
+              "X1-Y1",
+              "X1-Y2"
+            ]
+          },
+          "Type_ID": {
+            "type": "string",
+            "examples": [
+              "PHC400"
+            ]
+          },
+          "Arrangement": {
+            "type": "string",
+            "examples": [
+              "1P"
+            ]
+          },
+          "Pile_Cap_Width_X": {
+            "type": "number",
+            "examples": [
+              800.0
+            ]
+          },
+          "Pile_Cap_Width_Y": {
+            "type": "number",
+            "examples": [
+              800.0
+            ]
+          },
+          "Pile_Cap_Depth": {
+            "type": "number",
+            "examples": [
+              1000.0
+            ]
+          },
+          "Offset_Top": {
+            "type": "number",
+            "examples": [
+              -800.0
+            ]
+          },
+          "Is_Void": {
+            "type": "boolean"
+          },
+          "Notes": {
+            "type": "string"
+          },
+          "CustomProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Layout_BeamPointLoad": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string",
+            "examples": [
+              "dfbed790-439d-4bed-83df-56faf970aab2"
+            ]
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "3F",
+              "RF"
+            ]
+          },
+          "Start_Grid": {
+            "type": "string",
+            "examples": [
+              "X1-Y1",
+              "X2-Y2"
+            ]
+          },
+          "End_Grid": {
+            "type": "string",
+            "examples": [
+              "X2-Y1",
+              "X3-Y2"
+            ]
+          },
+          "Load_ID": {
+            "type": "string",
+            "examples": [
+              "PL1"
+            ]
+          },
+          "Position": {
+            "type": "number",
+            "examples": [
+              3600.0,
+              3000.0
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "RF 機械室空調機",
+              "屋上設備機器荷重（空調室外機）"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          },
+          "Parent_Member_Type": {
+            "type": "string",
+            "examples": [
+              "MainBeam"
+            ]
+          },
+          "Parent_Span_Index": {
+            "type": [
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "Layout_BeamLineLoad": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "Instance_ID": {
+            "type": "string"
+          },
+          "Floor": {
+            "type": "string",
+            "examples": [
+              "1F",
+              "2F"
+            ]
+          },
+          "Start_Grid": {
+            "type": "string",
+            "examples": [
+              "X2-Y1",
+              "X3-Y1"
+            ]
+          },
+          "End_Grid": {
+            "type": "string",
+            "examples": [
+              "X2-Y2",
+              "X3-Y2"
+            ]
+          },
+          "Load_ID": {
+            "type": "string",
+            "examples": [
+              "LL1"
+            ]
+          },
+          "Range_Start": {
+            "type": "number"
+          },
+          "Range_End": {
+            "type": "number",
+            "examples": [
+              6000.0
+            ]
+          },
+          "Notes": {
+            "type": "string",
+            "examples": [
+              "1F 廊下境界間仕切壁",
+              "2F 間仕切壁"
+            ]
+          },
+          "CustomProperties": {
+            "type": "object"
+          },
+          "Parent_Member_Type": {
+            "type": "string",
+            "examples": [
+              "MainBeam"
+            ]
+          },
+          "Parent_Span_Index": {
+            "type": [
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "Structural_Plan": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "Text_Height_Grid": {
+          "type": "number",
+          "examples": [
+            500.0
+          ]
+        },
+        "Text_Height_Member": {
+          "type": "number",
+          "examples": [
+            300.0
+          ]
+        },
+        "Text_Offset_Beam": {
+          "type": "number",
+          "examples": [
+            200.0
+          ]
+        },
+        "Line_Weight_Grid": {
+          "type": "number",
+          "examples": [
+            0.5
+          ]
+        },
+        "Line_Weight_Column": {
+          "type": "number",
+          "examples": [
+            0.7
+          ]
+        },
+        "Line_Weight_Beam": {
+          "type": "number",
+          "examples": [
+            0.35
+          ]
+        },
+        "Line_Weight_Brace": {
+          "type": "number",
+          "examples": [
+            0.35
+          ]
+        },
+        "Line_Weight_Slab": {
+          "type": "number",
+          "examples": [
+            0.25
+          ]
+        },
+        "Dimension_Text_Height": {
+          "type": "number",
+          "examples": [
+            250.0
+          ]
+        },
+        "Dimension_Arrow_Size": {
+          "type": "number",
+          "examples": [
+            150.0
+          ]
+        },
+        "Dimension_Extension": {
+          "type": "number",
+          "examples": [
+            500.0
+          ]
+        },
+        "Dimension_Offset": {
+          "type": "number",
+          "examples": [
+            300.0
+          ]
+        },
+        "Brace_Line_Offset": {
+          "type": "number",
+          "examples": [
+            -500.0
+          ]
+        },
+        "Grid_Extension_Start": {
+          "type": "number",
+          "examples": [
+            5000.0
+          ]
+        },
+        "Grid_Extension_End": {
+          "type": "number",
+          "examples": [
+            2500.0
+          ]
+        },
+        "Grid_Balloon_Offset_Base": {
+          "type": "number",
+          "examples": [
+            200.0
+          ]
+        },
+        "Dimension_Gap_Y1": {
+          "type": "number",
+          "examples": [
+            50.0
+          ]
+        },
+        "Dimension_Gap_Y2": {
+          "type": "number",
+          "examples": [
+            800.0
+          ]
+        },
+        "Dimension_Gap_X1": {
+          "type": "number",
+          "examples": [
+            2000.0
+          ]
+        },
+        "Dimension_Gap_X2": {
+          "type": "number",
+          "examples": [
+            1600.0
+          ]
+        },
+        "Dimension_Base_Offset_Y": {
+          "type": "number",
+          "examples": [
+            5000.0
+          ]
+        },
+        "Dimension_Base_Offset_X": {
+          "type": "number",
+          "examples": [
+            4000.0
+          ]
+        },
+        "Label_Offset_Column": {
+          "type": "number",
+          "examples": [
+            200.0
+          ]
+        },
+        "Post_Display_Tolerance": {
+          "type": "number",
+          "examples": [
+            100.0
+          ]
+        },
+        "GL_Level": {
+          "type": "number"
+        },
+        "Brace_Snap_To_Beam_Center": {
+          "type": "boolean",
+          "examples": [
+            true
+          ]
+        },
+        "Brace_Cutback": {
+          "type": "number",
+          "examples": [
+            500.0
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "$schema",
+    "version",
+    "Global",
+    "Grids",
+    "Levels"
+  ]
+}

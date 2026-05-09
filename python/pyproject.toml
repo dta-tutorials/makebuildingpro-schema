@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools >= 61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mbp-data"
+version = "0.1.0"
+description = "Python reference parser for the MakeBuildingPro Schema (lightweight structural BIM data format)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "dta-tutorials" }
+]
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+keywords = [
+    "BIM", "structural-engineering", "json-schema",
+    "MakeBuildingPro", "computational-design", "grasshopper"
+]
+dependencies = [
+    "pydantic>=2.0,<3.0",
+    "jsonschema>=4.0,<5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "mypy>=1.0",
+    "ruff>=0.1.0",
+    "black>=23.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/dta-tutorials/makebuildingpro-schema"
+Repository = "https://github.com/dta-tutorials/makebuildingpro-schema"
+Issues = "https://github.com/dta-tutorials/makebuildingpro-schema/issues"
+Documentation = "https://github.com/dta-tutorials/makebuildingpro-schema/tree/main/python"
+
+[tool.setuptools]
+packages = ["mbp_data", "mbp_data.models", "mbp_data.io", "mbp_data.validation", "mbp_data.schema", "mbp_data.examples"]
+
+[tool.setuptools.package-data]
+"mbp_data.schema" = ["*.json"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B"]
+ignore = ["E501"]  # line length handled by black
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
