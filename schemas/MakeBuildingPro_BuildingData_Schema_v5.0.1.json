@@ -1383,13 +1383,15 @@
             ]
           },
           "Density": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Material density (kg/m³). null when not applicable to the analysis.",
             "examples": [
               7850.0
             ]
           },
           "CO2_Factor": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "CO₂ emission coefficient (depends on Unit). null when not in scope of the LCA.",
             "examples": [
               1.54,
               1.6
@@ -1531,7 +1533,8 @@
             ]
           },
           "Depth_Step1": {
-            "type": "number"
+            "type": ["number", "null"],
+            "description": "Stepped foundation upper-tier height (mm). null when Shape != 'Stepped'."
           },
           "Embed_Depth": {
             "type": "number",
@@ -1540,19 +1543,22 @@
             ]
           },
           "Pedestal_Width_X": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Pedestal width along X (mm). null when no pedestal.",
             "examples": [
               800.0
             ]
           },
           "Pedestal_Width_Y": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Pedestal width along Y (mm). null when no pedestal.",
             "examples": [
               800.0
             ]
           },
           "Pedestal_Height": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Pedestal height (mm). null when no pedestal.",
             "examples": [
               700.0
             ]
@@ -1588,13 +1594,15 @@
             ]
           },
           "Cover_Bottom": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Bottom rebar cover (mm). null when default applies (typically 70mm).",
             "examples": [
               60.0
             ]
           },
           "Bearing_Capacity": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Design bearing capacity (kN/m²). null at early design stage.",
             "examples": [
               200.0
             ]
@@ -1696,19 +1704,22 @@
             ]
           },
           "Cover_Bottom": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Bottom rebar cover (mm). null when default applies (typically 70mm).",
             "examples": [
               60.0
             ]
           },
           "Cover_Side": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Side rebar cover (mm). null when default applies.",
             "examples": [
               50.0
             ]
           },
           "Bearing_Capacity": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Design bearing capacity (kN/m²). null at early design stage.",
             "examples": [
               50.0
             ]
@@ -1759,13 +1770,15 @@
             ]
           },
           "Downstand_Depth": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Downstand beam depth (mm). null when no downstand beam.",
             "examples": [
               800.0
             ]
           },
           "Downstand_Width": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Downstand beam width (mm). null when no downstand beam.",
             "examples": [
               600.0
             ]
@@ -1801,19 +1814,22 @@
             ]
           },
           "Cover_Bottom": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Bottom rebar cover (mm). null when default applies (typically 70mm).",
             "examples": [
               60.0
             ]
           },
           "Cover_Top": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Top rebar cover (mm). null when default applies.",
             "examples": [
               40.0
             ]
           },
           "Bearing_Capacity": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Design bearing capacity (kN/m²). null at early design stage.",
             "examples": [
               150.0
             ]
@@ -1882,7 +1898,8 @@
             ]
           },
           "Wall_Thickness": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Steel pipe pile wall thickness (mm). null for non-pipe pile types (PHC, RC, etc.).",
             "examples": [
               65.0
             ]
@@ -1912,7 +1929,8 @@
             ]
           },
           "Cover": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Rebar cover (mm). null when default applies (typically 30mm).",
             "examples": [
               40.0
             ]
@@ -1924,7 +1942,8 @@
             ]
           },
           "Design_Load": {
-            "type": "number",
+            "type": ["number", "null"],
+            "description": "Design bearing load (kN). null at early design stage.",
             "examples": [
               800.0
             ]
@@ -2028,7 +2047,8 @@
             ]
           },
           "LL_Area": {
-            "type": "number"
+            "type": ["number", "null"],
+            "description": "Live area load (kN/m²). null when no live load applies."
           },
           "Notes": {
             "type": "string",
@@ -2068,7 +2088,8 @@
             ]
           },
           "P_Live": {
-            "type": "number"
+            "type": ["number", "null"],
+            "description": "Live point load (kN). null when no live load applies."
           },
           "Notes": {
             "type": "string",
@@ -2107,7 +2128,8 @@
             ]
           },
           "W_Live": {
-            "type": "number"
+            "type": ["number", "null"],
+            "description": "Live line load (kN/m). null when no live load applies."
           },
           "Notes": {
             "type": "string",
