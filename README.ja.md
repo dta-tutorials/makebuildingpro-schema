@@ -6,7 +6,7 @@
 > 高速イテレーションを念頭に設計されています。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Schema](https://img.shields.io/badge/schema-v5.0.1-blue.svg)](schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json)
+[![Schema](https://img.shields.io/badge/schema-v5.9.0-blue.svg)](schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json)
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](python/)
 
 [English README](README.md) | **日本語**
@@ -114,17 +114,20 @@ if not result.is_valid:
 
 スキーマはプレーンな JSON です。JSON パーサーを持つあらゆる言語が
 利用できます。公開されている JSON Schema (Draft 2020-12) は
-**[`schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json`](schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json)**
+**[`schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json`](schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json)**
+（最新版）。旧版のデータはそれぞれの版で検証します —
+[`v5.5.0`](schemas/MakeBuildingPro_BuildingData_Schema_v5.5.0.json) /
+[`v5.0.1`](schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json) を併置しています
 にあります。
 
 標準的なツールで検証できます。例:
 
 ```bash
 # Node.js with ajv
-npx ajv-cli validate -s schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json -d project.json
+npx ajv-cli validate -s schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json -d project.json
 
 # Python with check-jsonschema
-pipx run check-jsonschema --schemafile schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json project.json
+pipx run check-jsonschema --schemafile schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json project.json
 ```
 
 ## リポジトリ構成
@@ -137,9 +140,12 @@ makebuildingpro-schema/
 ├── SCHEMA.md                    # スキーマ完全仕様書(英語)
 ├── SCHEMA.ja.md                 # スキーマ完全仕様書(日本語)
 ├── schemas/
+│   ├── MakeBuildingPro_BuildingData_Schema_v5.9.0.json   # 最新（Grid_Nodes 追加）
+│   ├── MakeBuildingPro_BuildingData_Schema_v5.5.0.json
 │   └── MakeBuildingPro_BuildingData_Schema_v5.0.1.json
 ├── samples/
 │   ├── tiny_office.json         # 1 階建ての最小サンプル
+│   ├── slanted_perimeter.json   # v5.9.0 Grid_Nodes サンプル（折れ外周）
 │   └── cascade_twist_3F.json    # v5.0.1 機能を網羅したサンプル
 ├── python/                      # Python リファレンスパーサー(mbp-data パッケージ)
 │   ├── README.md
@@ -167,7 +173,9 @@ MBP Schema は、既存の標準を **置き換えるのではなく補完する
 
 | バージョン | 焦点 | ハイライト |
 |---------|-------|------------|
-| **v5.0.1** | 現行安定版 | 布基礎、親解決方式の開口、18 レイアウトタイプ |
+| v5.0.1 | リリース済 | 布基礎、親解決方式の開口、18 レイアウトタイプ |
+| v5.5.0 | リリース済 | Justification（Z 配置）、Revit_Family_Type、Design_Phase、拘束/端部解放コード |
+| **v5.9.0** | **現行安定版** | **Grid_Nodes — 交点単位の水平オフセット（微非整形: 折れ・斜め通り、内部交点の調整）。追加のみ・任意。通り芯は移動後の交点を結ぶ折れ線として導出** |
 | v5.0.2 | パッチ | バグ修正、英語 UI 文字列、サンプル拡張 |
 | **v5.1** | 公開リリース | この GitHub リポジトリ、英語ドキュメント、Python パーサー |
 | v5.2 | AI + Speckle | 自然言語建物生成器(BYOK)、Speckle アダプタ |

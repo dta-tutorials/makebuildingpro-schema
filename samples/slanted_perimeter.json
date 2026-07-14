@@ -1,0 +1,346 @@
+{
+  "$schema": "https://makebuildingpro.com/schema/v5.9.0",
+  "version": "5.9.0",
+  "metadata": {
+    "createdAt": "2026-05-09T18:21:49Z",
+    "modifiedAt": "2026-05-09T18:21:49Z",
+    "application": "MakeBuildingPro",
+    "applicationVersion": "5.9.0"
+  },
+  "Building_Metadata": {
+    "Project_Name": "Slanted Perimeter Sample",
+    "Building_Name": "Grid_Nodes showcase",
+    "Project_Code": "MBP-SAMPLE-003",
+    "Client_Name": "MBP Schema Documentation",
+    "Architect_Name": "MBP Schema Authors",
+    "Created_Date": "2026-05-09T18:21:49Z",
+    "Modified_Date": "2026-05-09T18:21:49Z",
+    "Structure_Type": "S",
+    "Stories_Above": 1,
+    "Stories_Below": 0,
+    "Building_Use": "Office",
+    "Design_Standard": "INT_2024",
+    "Notes": "v5.9.0 Grid_Nodes example: the Y3 perimeter line is folded (+300 at X2, +600 at X3) to follow a site boundary. Grid lines derive as polylines through the moved intersections; columns/beams on Y3 follow automatically. The slab stays on the X1Y1-X2Y2 bay (away from moved intersections — see V-N10)."
+  },
+  "Global": {
+    "UnitSystem": "metric",
+    "Origin_X": 0.0,
+    "Origin_Y": 0.0,
+    "Origin_Z": 0.0,
+    "North_Direction": "Y+",
+    "True_North_Angle": 0.0
+  },
+  "Grids": [
+    {
+      "Axis": "X",
+      "Label": "X1",
+      "Span": 0.0
+    },
+    {
+      "Axis": "X",
+      "Label": "X2",
+      "Span": 7200.0
+    },
+    {
+      "Axis": "X",
+      "Label": "X3",
+      "Span": 7200.0
+    },
+    {
+      "Axis": "Y",
+      "Label": "Y1",
+      "Span": 0.0
+    },
+    {
+      "Axis": "Y",
+      "Label": "Y2",
+      "Span": 6000.0
+    },
+    {
+      "Axis": "Y",
+      "Label": "Y3",
+      "Span": 6000.0
+    }
+  ],
+  "Levels": [
+    {
+      "Name": "1F",
+      "Label": "1FL",
+      "Height": 0.0,
+      "Distance": 0.0,
+      "Top_of_Beam_Offset": -50.0,
+      "SL_Offset": 0.0,
+      "Level_Type": "Standard",
+      "Is_GL": true
+    },
+    {
+      "Name": "RF",
+      "Label": "RFL",
+      "Height": 4000.0,
+      "Distance": 4000.0,
+      "Top_of_Beam_Offset": -50.0,
+      "SL_Offset": 0.0,
+      "Level_Type": "Roof",
+      "Is_GL": false
+    }
+  ],
+  "Catalog_Material": [
+    {
+      "Material_ID": "SN490",
+      "Category": "Steel",
+      "E_Modulus": 205000.0,
+      "Fy": 325.0,
+      "Density": 7850.0,
+      "CO2_Factor": 1.32,
+      "Unit": "kg-CO2e/kg",
+      "Standard": "JIS G 3136",
+      "Notes": "Rolled steel for building structures"
+    }
+  ],
+  "Catalog_Column": [
+    {
+      "Type_ID": "C1",
+      "Mark": "C1",
+      "Member_Type": "S",
+      "Number_Of_Sections": "1",
+      "ShapeType_S": "Box",
+      "Section_Profile_S_Start": "BOX-300x300x12",
+      "Material_S": "SN490",
+      "Notes": "Square hollow section column"
+    }
+  ],
+  "Catalog_MainBeam": [
+    {
+      "Type_ID": "G1",
+      "Mark": "G1",
+      "Member_Type": "S",
+      "Number_Of_Sections": "1",
+      "ShapeType_S": "H",
+      "Section_Profile_S_Start": "H-400x200x8x13",
+      "Material_S": "SN490",
+      "Notes": "H-shape main beam"
+    }
+  ],
+  "Catalog_Slab": [
+    {
+      "Type_ID": "S1",
+      "Mark": "S1",
+      "Member_Type": "RC",
+      "Depth": 150.0,
+      "Material_RC": "Fc24",
+      "Load_ID": "LD1",
+      "Notes": "Standard floor slab"
+    }
+  ],
+  "Load_Settings_INT": [
+    {
+      "Load_ID": "LD1",
+      "Description": "Standard office floor",
+      "DL": 1.5,
+      "SDL": 1.0,
+      "LL": 2.5,
+      "Is_Roof": false,
+      "Notes": "ASCE 7 office occupancy"
+    }
+  ],
+  "Layout_Column": [
+    {
+      "Instance_ID": "col-0001",
+      "Floor": "1F",
+      "Grid_Intersection": "X1-Y1",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "col-0002",
+      "Floor": "1F",
+      "Grid_Intersection": "X1-Y2",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "col-0003",
+      "Floor": "1F",
+      "Grid_Intersection": "X1-Y3",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "col-0004",
+      "Floor": "1F",
+      "Grid_Intersection": "X2-Y1",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "col-0005",
+      "Floor": "1F",
+      "Grid_Intersection": "X2-Y2",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "col-0006",
+      "Floor": "1F",
+      "Grid_Intersection": "X2-Y3",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "col-0007",
+      "Floor": "1F",
+      "Grid_Intersection": "X3-Y1",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "col-0008",
+      "Floor": "1F",
+      "Grid_Intersection": "X3-Y2",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    },
+    {
+      "Instance_ID": "col-0009",
+      "Floor": "1F",
+      "Grid_Intersection": "X3-Y3",
+      "Type_ID": "C1",
+      "Column_Base_Type": "Fixed"
+    }
+  ],
+  "Layout_MainBeam": [
+    {
+      "Instance_ID": "beam-0001",
+      "Floor": "RF",
+      "Start_Grid": "X1-Y1",
+      "End_Grid": "X2-Y1",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0002",
+      "Floor": "RF",
+      "Start_Grid": "X2-Y1",
+      "End_Grid": "X3-Y1",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0003",
+      "Floor": "RF",
+      "Start_Grid": "X1-Y2",
+      "End_Grid": "X2-Y2",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0004",
+      "Floor": "RF",
+      "Start_Grid": "X2-Y2",
+      "End_Grid": "X3-Y2",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0005",
+      "Floor": "RF",
+      "Start_Grid": "X1-Y3",
+      "End_Grid": "X2-Y3",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0006",
+      "Floor": "RF",
+      "Start_Grid": "X2-Y3",
+      "End_Grid": "X3-Y3",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0007",
+      "Floor": "RF",
+      "Start_Grid": "X1-Y1",
+      "End_Grid": "X1-Y2",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0008",
+      "Floor": "RF",
+      "Start_Grid": "X1-Y2",
+      "End_Grid": "X1-Y3",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0009",
+      "Floor": "RF",
+      "Start_Grid": "X2-Y1",
+      "End_Grid": "X2-Y2",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0010",
+      "Floor": "RF",
+      "Start_Grid": "X2-Y2",
+      "End_Grid": "X2-Y3",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0011",
+      "Floor": "RF",
+      "Start_Grid": "X3-Y1",
+      "End_Grid": "X3-Y2",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    },
+    {
+      "Instance_ID": "beam-0012",
+      "Floor": "RF",
+      "Start_Grid": "X3-Y2",
+      "End_Grid": "X3-Y3",
+      "Type_ID": "G1",
+      "Joint_Start": "Rigid",
+      "Joint_End": "Rigid"
+    }
+  ],
+  "Layout_Slab": [
+    {
+      "Instance_ID": "eefc6672-119b-4408-9957-7482f551d689",
+      "Floor": "RF",
+      "Area_Code": "X1Y1-X2Y2",
+      "Type_ID": "S1",
+      "Offset_Z": 0.0
+    }
+  ],
+  "Grid_Nodes": [
+    {
+      "X_Label": "X2",
+      "Y_Label": "Y3",
+      "Offset_X": 0.0,
+      "Offset_Y": 300.0,
+      "Notes": "site boundary (fold point)"
+    },
+    {
+      "X_Label": "X3",
+      "Y_Label": "Y3",
+      "Offset_X": 0.0,
+      "Offset_Y": 600.0,
+      "Notes": "site boundary"
+    }
+  ]
+}

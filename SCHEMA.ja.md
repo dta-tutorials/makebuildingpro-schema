@@ -1,8 +1,21 @@
 # MakeBuildingPro Schema — 仕様書
 
-バージョン: **5.0.1**
-JSON Schema (Draft 2020-12): [`schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json`](schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json)
-最終更新: 2026-05-10
+バージョン: **5.9.0**（以下の本文は v5.0.1 ベースライン。差分はここに要約）
+JSON Schema (Draft 2020-12): [`schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json`](schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json)
+最終更新: 2026-07-14
+
+> **v5.9.0 — Grid_Nodes（交点移動）。** 任意のトップレベル配列
+> `Grid_Nodes: [{ X_Label, Y_Label, Offset_X, Offset_Y, Notes }]` を追加。グリッド交点を
+> 個別に水平移動する（全階共通）。実座標 = 名目グリッド位置 + オフセット。通り芯は
+> **移動後の交点を結ぶ折れ線**として導出される — 直線の斜めは共線オフセットの結果にすぎない。
+> 疎記録: (0,0) の行は書かない。本節を持たないファイルは有効な v5.5.0 文書。
+> 制約: オフセットで通り沿いのラベル順序を入れ替えてはならない。移動交点に接する床
+> （面部材）は本リリースの参照実装では検証エラー（V-N10 — 面の quad 対応まで）。
+>
+> **v5.5.0。** 梁・ブレースの Justification（Top/Center/Bottom）、全カタログの
+> `Revit_Family_Type`、`Building_Metadata.Design_Phase`、拘束/端部解放コード、
+> `Level.Slab_On_Beam`。詳細は v5.5.0 JSON Schema の description を参照。
+> 5.6.x〜5.8.x は規約・検証のみ（スキーマ変更なし。5.8.0 は未リリース）。
 
 [English version](SCHEMA.md) | **日本語**
 

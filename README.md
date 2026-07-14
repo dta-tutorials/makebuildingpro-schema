@@ -5,7 +5,7 @@
 > computational design workflows.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Schema](https://img.shields.io/badge/schema-v5.0.1-blue.svg)](schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json)
+[![Schema](https://img.shields.io/badge/schema-v5.9.0-blue.svg)](schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json)
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](python/)
 
 **[日本語版 README](README.ja.md)** | English
@@ -109,16 +109,19 @@ See **[python/README.md](python/README.md)** for full Python documentation.
 
 The schema is plain JSON — any language with a JSON parser can use it.
 The published JSON Schema (Draft 2020-12) is at
-**[`schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json`](schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json)**.
+**[`schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json`](schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json)**
+(current). Older documents validate against their own version —
+[`v5.5.0`](schemas/MakeBuildingPro_BuildingData_Schema_v5.5.0.json) /
+[`v5.0.1`](schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json) are kept side by side.
 
 Validate a file using any standard tool, e.g.:
 
 ```bash
 # Node.js with ajv
-npx ajv-cli validate -s schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json -d project.json
+npx ajv-cli validate -s schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json -d project.json
 
 # Python with check-jsonschema
-pipx run check-jsonschema --schemafile schemas/MakeBuildingPro_BuildingData_Schema_v5.0.1.json project.json
+pipx run check-jsonschema --schemafile schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json project.json
 ```
 
 ## Repository structure
@@ -131,9 +134,12 @@ makebuildingpro-schema/
 ├── SCHEMA.md                    # Full schema specification (English)
 ├── SCHEMA.ja.md                 # Schema specification (Japanese)
 ├── schemas/
+│   ├── MakeBuildingPro_BuildingData_Schema_v5.9.0.json   # Current (adds Grid_Nodes)
+│   ├── MakeBuildingPro_BuildingData_Schema_v5.5.0.json
 │   └── MakeBuildingPro_BuildingData_Schema_v5.0.1.json
 ├── samples/
 │   ├── tiny_office.json         # Minimal 1-story example
+│   ├── slanted_perimeter.json   # v5.9.0 Grid_Nodes example (folded perimeter line)
 │   └── cascade_twist_3F.json    # Full v5.0.1 feature showcase
 ├── python/                      # Python reference parser (mbp-data package)
 │   ├── README.md
@@ -160,7 +166,9 @@ The MBP Schema is designed to **complement, not replace** existing standards.
 
 | Version | Focus | Highlights |
 |---------|-------|------------|
-| **v5.0.1** | Current stable | Strip Foundation, parent-resolved openings, 18 layout types |
+| v5.0.1 | Released | Strip Foundation, parent-resolved openings, 18 layout types |
+| v5.5.0 | Released | Justification (Z placement), Revit_Family_Type, Design_Phase, restraint/release codes |
+| **v5.9.0** | **Current stable** | **Grid_Nodes — per-intersection horizontal offsets (slightly irregular grids: kinked/slanted lines, interior adjustments). Additive & optional; grid lines derive as polylines through moved intersections** |
 | v5.0.2 | Patch | Bug fixes, English UI strings, sample expansion |
 | **v5.1** | Public release | This GitHub repository, English documentation, Python parser |
 | v5.2 | AI + Speckle | Natural-language building generator (BYOK), Speckle adapter |

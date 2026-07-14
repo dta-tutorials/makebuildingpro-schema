@@ -1,9 +1,16 @@
 # Sample BuildingData files
 
-This directory contains example MBP Schema v5.0.1 JSON files for learning
-and integration testing.
+This directory contains example MBP Schema JSON files for learning
+and integration testing (each file validates against its own schema version).
 
 ## Files
+
+### `slanted_perimeter.json` — Grid_Nodes example (v5.9.0)
+3×3 grid where the Y3 perimeter line is folded (+300 mm at X2, +600 mm at X3)
+to follow a site boundary, using the v5.9.0 `Grid_Nodes` section.
+Grid lines derive as polylines through the moved intersections; the 9 columns
+and 12 beams on the grid follow automatically. The slab stays on an unmoved
+bay (floor areas must not touch moved intersections in this release).
 
 ### `tiny_office.json` — minimal example (5 KB)
 
