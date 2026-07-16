@@ -2,7 +2,7 @@
 
 Version: **5.9.0** (prose below describes the v5.0.1 baseline; deltas are summarized here)
 JSON Schema (Draft 2020-12): [`schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json`](schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json)
-Last updated: 2026-07-14
+Last updated: 2026-07-16
 
 > **v5.9.0 — Grid_Nodes (per-intersection movement).** New optional top-level array
 > `Grid_Nodes: [{ X_Label, Y_Label, Offset_X, Offset_Y, Notes }]`: moves individual grid
@@ -10,8 +10,10 @@ Last updated: 2026-07-14
 > grid lines derive as **polylines through the moved intersections** — a straight diagonal is
 > just collinear offsets. Sparse: (0,0) rows are never written; files without the section are
 > valid v5.5.0 documents. Constraint: offsets must not reorder grid labels along any line.
-> Floor areas touching a moved intersection are rejected by the reference implementation in
-> this release (V-N10, until quad-based area support).
+> Floor areas touching a moved intersection follow as well since reference implementation
+> v5.10.0 (quad-based areas — the interim gate V-N10 is removed; referenced bays must stay
+> convex, mat foundations single-bay (V-MF-1), and extreme distortion is reported as quality
+> warnings V-Q1..V-Q3). No schema change: the schema stays 5.9.0.
 >
 > **v5.5.0.** Justification (Top/Center/Bottom) on beam/brace layouts, `Revit_Family_Type` on
 > all catalogs, `Building_Metadata.Design_Phase`, restraint/end-release code fields

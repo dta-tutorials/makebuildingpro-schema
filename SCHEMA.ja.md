@@ -2,7 +2,7 @@
 
 バージョン: **5.9.0**（以下の本文は v5.0.1 ベースライン。差分はここに要約）
 JSON Schema (Draft 2020-12): [`schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json`](schemas/MakeBuildingPro_BuildingData_Schema_v5.9.0.json)
-最終更新: 2026-07-14
+最終更新: 2026-07-16
 
 > **v5.9.0 — Grid_Nodes（交点移動）。** 任意のトップレベル配列
 > `Grid_Nodes: [{ X_Label, Y_Label, Offset_X, Offset_Y, Notes }]` を追加。グリッド交点を
@@ -10,7 +10,9 @@ JSON Schema (Draft 2020-12): [`schemas/MakeBuildingPro_BuildingData_Schema_v5.9.
 > **移動後の交点を結ぶ折れ線**として導出される — 直線の斜めは共線オフセットの結果にすぎない。
 > 疎記録: (0,0) の行は書かない。本節を持たないファイルは有効な v5.5.0 文書。
 > 制約: オフセットで通り沿いのラベル順序を入れ替えてはならない。移動交点に接する床
-> （面部材）は本リリースの参照実装では検証エラー（V-N10 — 面の quad 対応まで）。
+> （面部材）も参照実装 v5.10.0 以降は追随する（面の quad 化 — 暫定ゲート V-N10 は撤去。
+> 参照ベイの凸性（V-N2）とべた基礎の 1 ベイ規約（V-MF-1）は必須、極端な歪みは品質警告
+> V-Q1..V-Q3 で通知）。スキーマ変更はなし: スキーマは 5.9.0 のまま。
 >
 > **v5.5.0。** 梁・ブレースの Justification（Top/Center/Bottom）、全カタログの
 > `Revit_Family_Type`、`Building_Metadata.Design_Phase`、拘束/端部解放コード、

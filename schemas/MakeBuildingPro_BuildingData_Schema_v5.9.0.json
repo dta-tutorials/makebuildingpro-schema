@@ -230,7 +230,7 @@
     },
     "Grid_Nodes": {
       "type": "array",
-      "description": "v5.9.0: Sparse per-intersection horizontal offsets. Moves individual grid intersections (including interior ones); applies to all floors. Only moved intersections are recorded — (0,0) rows are never written. Order preservation is required: offsets must not reorder grid labels along any line (actual coordinates stay strictly increasing in label order). Floor areas (Layout_Slab / Layout_SecondaryBeam / Layout_SlabOpening / Layout_MatFoundation Area_Code, Layout_CantileverSlab Base_Grid) must not touch a moved intersection in this release (validated as V-N10).",
+      "description": "v5.9.0: Sparse per-intersection horizontal offsets. Moves individual grid intersections (including interior ones); applies to all floors. Only moved intersections are recorded — (0,0) rows are never written. Order preservation is required: offsets must not reorder grid labels along any line (actual coordinates stay strictly increasing in label order). Floor areas (Layout_Slab / Layout_SecondaryBeam / Layout_SlabOpening / Layout_MatFoundation Area_Code, Layout_CantileverSlab Base_Grid) follow moved intersections as well since reference implementation v5.10.0 (quad-based areas — the interim V-N10 gate is removed; referenced bays must stay convex, mat foundations must reference a single bay (V-MF-1), and extreme distortion is reported as quality warnings V-Q1..V-Q3).",
       "items": {
         "type": "object",
         "required": [

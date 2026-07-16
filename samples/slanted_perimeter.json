@@ -20,7 +20,7 @@
     "Stories_Below": 0,
     "Building_Use": "Office",
     "Design_Standard": "INT_2024",
-    "Notes": "v5.9.0 Grid_Nodes example: the Y3 perimeter line is folded (+300 at X2, +600 at X3) to follow a site boundary. Grid lines derive as polylines through the moved intersections; columns/beams on Y3 follow automatically. The slab stays on the X1Y1-X2Y2 bay (away from moved intersections — see V-N10)."
+    "Notes": "v5.9.0 Grid_Nodes example: the Y3 perimeter line is folded (+300 at X2, +600 at X3) to follow a site boundary. Grid lines derive as polylines through the moved intersections; columns/beams on Y3 follow automatically. The slab stays on the X1Y1-X2Y2 bay for simplicity; since reference implementation v5.10.0, floor members may also touch moved intersections (quad-based areas — the former V-N10 gate is removed)."
   },
   "Global": {
     "UnitSystem": "metric",
